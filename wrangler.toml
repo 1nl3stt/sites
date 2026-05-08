@@ -1,0 +1,11 @@
+name = "ai-app-platform"
+compatibility_date = "2026-05-01"
+pages_build_output_dir = "."
+
+[env.production]
+kv_namespaces = [
+  { binding = "APPS_KV", id = "your-kv-namespace-id" }
+]
+
+[env.production.Triggers]
+crons = ["0 0 * * *"]

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giriş Yap - AI Apps</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">AI <span>Apps</span></a>
+  <nav>
+    <button id="themeToggle" title="Tema Değiştir">🌙</button>
+    <a href="index.html">Ana Sayfa</a>
+    <a href="admin.html">Yönetim</a>
+  </nav>
+</header>
+
+<div class="container" style="max-width:420px;margin:40px auto">
+  <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:32px">
+    <h1 style="font-size:24px;margin-bottom:24px;text-align:center">Hoş Geldin</h1>
+
+    <form class="auth-form" id="authForm" onsubmit="handleAuth(event)">
+      <input type="email" id="authEmail" placeholder="E-posta" required>
+      <input type="password" id="authPassword" placeholder="Şifre" required>
+      <button type="submit" id="authSubmitBtn">Giriş Yap</button>
+
+      <div style="display:flex;align-items:center;gap:12px;margin:8px 0">
+        <hr style="flex:1;border:none;border-top:1px solid var(--border)">
+        <span style="font-size:13px;color:var(--text2)">veya</span>
+        <hr style="flex:1;border:none;border-top:1px solid var(--border)">
+      </div>
+
+      <div class="social-login">
+        <button type="button" class="discord-btn" onclick="discordLogin()">🎮 Discord</button>
+        <button type="button" class="google-btn" onclick="googleLogin()">G Google</button>
+      </div>
+
+      <div class="toggle-auth">
+        <span id="authToggleText">Hesabın yok mu?</span>
+        <a id="authToggleLink" onclick="toggleAuthMode()">Kayıt Ol</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+</body>
+</html>

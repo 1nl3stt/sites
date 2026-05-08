@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI App Platform</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">AI <span>Apps</span></a>
+  <nav>
+    <button id="themeToggle" title="Tema Değiştir">🌙</button>
+    <a href="index.html">Ana Sayfa</a>
+    <a href="#" id="favoritesLink">⭐ Favoriler</a>
+    <a href="admin.html">Yönetim</a>
+    <a href="login.html" id="authLink">Giriş Yap</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Uygulama ara...">
+    <select id="sortSelect">
+      <option value="newest">En Yeni</option>
+      <option value="oldest">En Eski</option>
+      <option value="az">A-Z</option>
+      <option value="za">Z-A</option>
+    </select>
+  </div>
+
+  <div class="categories" id="categories"></div>
+
+  <div class="apps-grid" id="apps"></div>
+
+  <div class="empty-state" id="emptyState" style="display:none">
+    <h3>Uygulama bulunamadı</h3>
+    <p>Farklı bir arama yapmayı deneyin.</p>
+  </div>
+</div>
+
+<!-- Comment Modal -->
+<div class="modal" id="commentModal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeCommentModal()">&times;</button>
+    <h2 id="commentModalTitle">Yorumlar</h2>
+    <div id="commentList"></div>
+    <div class="comment-form">
+      <input type="text" id="commentInput" placeholder="Yorum yaz...">
+      <button onclick="submitComment()">Gönder</button>
+    </div>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal" id="authModal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeAuthModal()">&times;</button>
+    <h2 id="authModalTitle">Giriş Yap</h2>
+    <form class="auth-form" id="authForm" onsubmit="handleAuth(event)">
+      <input type="email" id="authEmail" placeholder="E-posta" required>
+      <input type="password" id="authPassword" placeholder="Şifre" required>
+      <button type="submit" id="authSubmitBtn">Giriş Yap</button>
+      <div class="social-login">
+        <button type="button" class="discord-btn" onclick="discordLogin()">🎮 Discord ile</button>
+        <button type="button" class="google-btn" onclick="googleLogin()">G Google ile</button>
+      </div>
+      <div class="toggle-auth">
+        <span id="authToggleText">Hesabın yok mu?</span>
+        <a id="authToggleLink" onclick="toggleAuthMode()">Kayıt Ol</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Live Chat Widget -->
+<div class="chat-widget">
+  <button class="chat-toggle" onclick="toggleChat()">💬</button>
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">
+      <span>Canlı Sohbet</span>
+      <button onclick="toggleChat()">&times;</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Mesaj yaz..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button onclick="sendChat()">Gönder</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

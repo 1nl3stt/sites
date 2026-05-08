@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönetim Paneli - AI Apps</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">AI <span>Apps</span></a>
+  <nav>
+    <button id="themeToggle" title="Tema Değiştir">🌙</button>
+    <a href="index.html">Ana Sayfa</a>
+    <a href="login.html" id="authLink">Giriş Yap</a>
+  </nav>
+</header>
+
+<div class="admin-layout">
+  <div class="admin-sidebar">
+    <h3>Panel</h3>
+    <a href="#" class="active" onclick="showAdminPage('dashboard')">📊 Dashboard</a>
+    <a href="#" onclick="showAdminPage('apps')">📱 Uygulamalar</a>
+    <a href="#" onclick="showAdminPage('users')">👥 Kullanıcılar</a>
+    <a href="#" onclick="showAdminPage('comments')">💬 Yorumlar</a>
+    <a href="#" onclick="showAdminPage('chat')">💬 Sohbet</a>
+    <a href="#" onclick="showAdminPage('settings')">⚙️ Ayarlar</a>
+  </div>
+
+  <div class="admin-main">
+    <!-- Dashboard -->
+    <div id="page-dashboard" class="admin-page">
+      <h1>Dashboard</h1>
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card"><h3>Toplam Uygulama</h3><div class="stat-value" id="statApps">0</div></div>
+        <div class="stat-card"><h3>Toplam Kullanıcı</h3><div class="stat-value" id="statUsers">0</div></div>
+        <div class="stat-card"><h3>Toplam Yorum</h3><div class="stat-value" id="statComments">0</div></div>
+        <div class="stat-card"><h3>Toplam Görüntülenme</h3><div class="stat-value" id="statViews">0</div></div>
+      </div>
+    </div>
+
+    <!-- Apps -->
+    <div id="page-apps" class="admin-page" style="display:none">
+      <h1>Uygulamalar</h1>
+      <button onclick="showAddAppForm()" style="margin-bottom:16px;padding:10px 20px;background:var(--accent);color:white;border:none;border-radius:8px;cursor:pointer">+ Yeni Uygulama</button>
+      <table class="admin-table">
+        <thead><tr><th>ID</th><th>Başlık</th><th>Kategori</th><th>İşlem</th></tr></thead>
+        <tbody id="appsTableBody"></tbody>
+      </table>
+
+      <div id="appForm" style="display:none;margin-top:20px">
+        <h3 id="appFormTitle">Yeni Uygulama</h3>
+        <div class="admin-box">
+          <input type="text" id="appId" placeholder="ID (boş bırakılırsa otomatik)">
+          <input type="text" id="appTitle" placeholder="Uygulama Adı">
+          <input type="text" id="appImage" placeholder="Resim URL">
+          <input type="text" id="appUrl" placeholder="Uygulama Linki">
+          <select id="appCategory">
+            <option value="">Kategori Seç</option>
+            <option value="chat">Sohbet</option>
+            <option value="image">Görsel</option>
+            <option value="text">Metin</option>
+            <option value="code">Kod</option>
+            <option value="music">Müzik</option>
+            <option value="video">Video</option>
+            <option value="other">Diğer</option>
+          </select>
+          <textarea id="appDescription" placeholder="Açıklama"></textarea>
+          <label style="display:flex;align-items:center;gap:8px;color:var(--text2);font-size:14px">
+            <input type="checkbox" id="appFeatured"> Öne Çıkan
+          </label>
+          <button onclick="saveApp()">Kaydet</button>
+          <button class="danger" onclick="cancelAppForm()">İptal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Users -->
+    <div id="page-users" class="admin-page" style="display:none">
+      <h1>Kullanıcılar</h1>
+      <table class="admin-table">
+        <thead><tr><th>E-posta</th><th>Kullanıcı Adı</th><th>Roller</th><th>Kayıt Tarihi</th><th>İşlem</th></tr></thead>
+        <tbody id="usersTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Comments -->
+    <div id="page-comments" class="admin-page" style="display:none">
+      <h1>Yorumlar</h1>
+      <table class="admin-table">
+        <thead><tr><th>Kullanıcı</th><th>Uygulama</th><th>Yorum</th><th>Tarih</th><th>İşlem</th></tr></thead>
+        <tbody id="commentsTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Chat -->
+    <div id="page-chat" class="admin-page" style="display:none">
+      <h1>Sohbet Yönetimi</h1>
+      <table class="admin-table">
+        <thead><tr><th>Kullanıcı</th><th>Mesaj</th><th>Tarih</th><th>İşlem</th></tr></thead>
+        <tbody id="chatTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Settings -->
+    <div id="page-settings" class="admin-page" style="display:none">
+      <h1>Ayarlar</h1>
+      <div class="admin-box">
+        <h3>Admin Şifresi</h3>
+        <input type="password" id="adminPassword" placeholder="Yeni admin şifresi">
+        <button onclick="updateAdminPassword()">Şifreyi Güncelle</button>
+
+        <h3 style="margin-top:20px">Site Başlığı</h3>
+        <input type="text" id="siteTitle" placeholder="Site başlığı">
+        <button onclick="updateSiteTitle()">Güncelle</button>
+
+        <h3 style="margin-top:20px">AI API Ayarları</h3>
+        <select id="aiProvider">
+          <option value="google">Google AI Studio</option>
+          <option value="openai">OpenAI</option>
+          <option value="anthropic">Anthropic</option>
+        </select>
+        <input type="text" id="aiApiKey" placeholder="API Key">
+        <button onclick="saveAISettings()">API Ayarlarını Kaydet</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
